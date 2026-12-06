@@ -9,7 +9,9 @@ Output layout:
     cards/{nn,ml,ai,ag,rag,vggt}-{light,dark}.svg
     divider.svg
 
-After changing anything, bump the ?v=N query in README.md so GitHub refetches the images.
+After pushing changed images, GitHub may keep showing the old ones for up to ~5 minutes
+(raw.githubusercontent.com caches them; a ?v= query does not help because the /raw/ redirect drops it).
+Wait a few minutes, then hard-refresh (Ctrl+F5).
 """
 import sys, os
 import xml.dom.minidom as md
