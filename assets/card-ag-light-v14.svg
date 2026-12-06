@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="120" viewBox="0 0 280 120" role="img" aria-label="AI Agent">
+<defs><clipPath id="c"><rect x="2" y="2" width="276" height="116" rx="16"/></clipPath></defs>
+<rect x="2" y="2" width="276" height="116" rx="16" fill="#C8E4F8"/>
+<g clip-path="url(#c)"><polygon points="236,56 260,56 260,82 286,82 286,106 260,106 260,132 236,132 236,106 210,106 210,82 236,82" fill="#6FB8EC" opacity="0.55"/></g>
+<rect x="2" y="2" width="276" height="116" rx="16" fill="none" stroke="#1a1a1a" stroke-width="3.5"/>
+<circle cx="32" cy="38" r="9" fill="#6FB8EC" stroke="#1a1a1a" stroke-width="3.5"/>
+<text x="52" y="44" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#1a1a1a">AI Agent</text>
+<text x="24" y="84" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#3a3a3a">Autonomous, tool-using systems</text>
+</svg>
