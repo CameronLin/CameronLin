@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner-v3.svg" alt="Cameron - Neural Networks, Machine Learning, AI" width="100%" />
+<img src="assets/banner-v4.svg" alt="Cameron - Neural Networks, Machine Learning, AI" width="100%" />
 
 <br />
 
