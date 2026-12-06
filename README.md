@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hi, I'm Cameron 👋
+# Hi, I'm Cameron
 
 **Neural Networks · Machine Learning · AI**
 
@@ -12,17 +12,17 @@
 
 ---
 
-## 🔬 Focus
+## Focus
 
-- 🧠 神經網路（Neural Networks）
-- 🤖 機器學習（Machine Learning）
-- ✨ 人工智慧（AI）
+- 神經網路（Neural Networks）
+- 機器學習（Machine Learning）
+- 人工智慧（AI）
 
-## 📊 GitHub Stats
+## GitHub Stats
 
 <div align="center">
 
-<img height="170" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=CameronLin&show_icons=true&hide_border=true&theme=default" />
-<img height="170" alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=CameronLin&layout=compact&hide_border=true&theme=default" />
+<img height="170" alt="GitHub stats" src="https://github-readme-stats-fast.vercel.app/api?username=CameronLin&show_icons=true&hide_border=true" />
+<img height="170" alt="Top languages" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=CameronLin&layout=compact&hide_border=true" />
 
 </div>
