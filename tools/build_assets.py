@@ -164,7 +164,7 @@ GLYPHS = {
  "n": [".....", ".....", "#.##.", "##..#", "#...#", "#...#", "#...#"],
 }
 
-def pixel_text(word, x0, y0, px, color, shadow):
+def pixel_text(word, x0, y0, px, color, shadow, cursor=True):
     """Blocky pixel lettering with a drop shadow and a blinking block cursor."""
     def layer(dx, dy, col):
         rects = []
@@ -182,9 +182,42 @@ def pixel_text(word, x0, y0, px, color, shadow):
                         c += 1
         return f'<g fill="{col}">{"".join(rects)}</g>'
     cx = x0 + len(word) * 6 * px
-    cursor = (f'<rect x="{cx}" y="{y0 + 6*px}" width="{4*px}" height="{px}" fill="{shadow}">'
+    cursor_el = (f'<rect x="{cx}" y="{y0 + 6*px}" width="{4*px}" height="{px}" fill="{shadow}">'
               f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
-    return f'<g shape-rendering="crispEdges">{layer(px // 2, px // 2, shadow)}{layer(0, 0, color)}{cursor}</g>'
+    return f'<g shape-rendering="crispEdges">{layer(px // 2, px // 2, shadow)}{layer(0, 0, color)}{cursor_el if cursor else ""}</g>'
+
+# ---------- terminal-style typing line ----------
+MONO = "font-family=\"ui-monospace, 'SF Mono', Consolas, 'Courier New', monospace\""
+
+def terminal_line(text, x0, y, color, cw=11, size=18, dur=10.0, start=0.6, step=0.07, clear=0.88):
+    """Types `text` one character at a time, holds with a blinking cursor, clears, and loops.
+    Every character is placed on a fixed grid, so the timing does not depend on the viewer's font."""
+    n = len(text)
+    chars = []
+    for i, ch in enumerate(text):
+        if ch == " ":
+            continue
+        t_in = (start + i * step) / dur
+        fill = ORANGE if i == 0 else color          # the prompt symbol is orange
+        esc = {"<": "&lt;", ">": "&gt;", "&": "&amp;"}.get(ch, ch)
+        chars.append(f'<text x="{x0 + i*cw}" y="{y}" {MONO} font-size="{size}" font-weight="700" fill="{fill}" opacity="0">{esc}'
+                     f'<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;{t_in:.4f};{clear}" dur="{dur}s" repeatCount="indefinite"/></text>')
+    # cursor block: follows the typing, then blinks while the line is complete
+    xs = [x0] + [x0 + k * cw for k in range(1, n + 1)] + [x0]
+    kts = [0] + [(start + k * step) / dur for k in range(1, n + 1)] + [clear]
+    pos = (f'<animate attributeName="x" calcMode="discrete" values="{";".join(str(v) for v in xs)}" '
+           f'keyTimes="{";".join(f"{k:.4f}" for k in kts)}" dur="{dur}s" repeatCount="indefinite"/>')
+    t_done = (start + n * step) / dur
+    blink_t = [0, t_done]; blink_v = [1, 1]
+    t = t_done; on = 1
+    while t + 0.05 < clear:
+        t += 0.05; on = 1 - on
+        blink_t.append(t); blink_v.append(on)
+    blink_t.append(clear); blink_v.append(1)
+    blink = (f'<animate attributeName="opacity" calcMode="discrete" values="{";".join(str(v) for v in blink_v)}" '
+             f'keyTimes="{";".join(f"{k:.4f}" for k in blink_t)}" dur="{dur}s" repeatCount="indefinite"/>')
+    cursor = (f'<rect x="{x0}" y="{y - size + 3}" width="{cw - 3}" height="{size + 2}" fill="{ORANGE}">{pos}{blink}</rect>')
+    return f'<g shape-rendering="crispEdges">{"".join(chars)}{cursor}</g>'
 
 def banner(T):
     ink, bg = T["ink"], T["bg"]
@@ -224,9 +257,8 @@ def banner(T):
 <g stroke="{ink}" stroke-width="2.2" opacity="{T['edge']}" stroke-linecap="round">{''.join(edges)}</g>
 {''.join(circles)}
 {''.join(pulses)}
-{pixel_text("Cameron", 56, 54, 8, T['title'], ORANGE)}
-<rect x="58" y="128" width="72" height="9" rx="4.5" fill="{ORANGE}" stroke="{ink}" stroke-width="3"/>
-<text x="58" y="172" {FONT} font-size="20" font-weight="600" fill="{T['sub']}" letter-spacing="0.5">Neural Networks  /  Machine Learning  /  AI</text>
+{pixel_text("Cameron", 56, 62, 8, T['title'], ORANGE, cursor=False)}
+{terminal_line("$ Neural Networks / Machine Learning / AI", 58, 168, T['sub'])}
 </g>
 </svg>'''
 
