@@ -151,6 +151,39 @@ def cat_svg(spec, x0, idx, T):
         g += zs
     return g
 
+# ---------- pixel title (arcade-style 5x7 font) ----------
+GLYPHS = {
+ "C": [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
+ "a": [".....", ".....", ".###.", "....#", ".####", "#...#", ".####"],
+ "m": [".....", ".....", "##.#.", "#.#.#", "#.#.#", "#.#.#", "#.#.#"],
+ "e": [".....", ".....", ".###.", "#...#", "#####", "#....", ".###."],
+ "r": [".....", ".....", "#.##.", "##..#", "#....", "#....", "#...."],
+ "o": [".....", ".....", ".###.", "#...#", "#...#", "#...#", ".###."],
+ "n": [".....", ".....", "#.##.", "##..#", "#...#", "#...#", "#...#"],
+}
+
+def pixel_text(word, x0, y0, px, color, shadow):
+    """Blocky pixel lettering with a drop shadow and a blinking block cursor."""
+    def layer(dx, dy, col):
+        rects = []
+        for i, ch in enumerate(word):
+            gx = x0 + i * 6 * px + dx
+            for r, row in enumerate(GLYPHS[ch]):
+                c = 0
+                while c < 5:
+                    if row[c] == "#":
+                        e = c
+                        while e + 1 < 5 and row[e + 1] == "#": e += 1
+                        rects.append(f'<rect x="{gx + c*px}" y="{y0 + r*px + dy}" width="{(e-c+1)*px}" height="{px}"/>')
+                        c = e + 1
+                    else:
+                        c += 1
+        return f'<g fill="{col}">{"".join(rects)}</g>'
+    cx = x0 + len(word) * 6 * px
+    cursor = (f'<rect x="{cx}" y="{y0 + 6*px}" width="{4*px}" height="{px}" fill="{shadow}">'
+              f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite"/></rect>')
+    return f'<g shape-rendering="crispEdges">{layer(px // 2, px // 2, shadow)}{layer(0, 0, color)}{cursor}</g>'
+
 def banner(T):
     ink, bg = T["ink"], T["bg"]
     W, H = 900, 240
@@ -189,7 +222,7 @@ def banner(T):
 <g stroke="{ink}" stroke-width="2.2" opacity="{T['edge']}" stroke-linecap="round">{''.join(edges)}</g>
 {''.join(circles)}
 {''.join(pulses)}
-<text x="56" y="112" {FONT} font-size="58" font-weight="800" fill="{T['title']}">Cameron</text>
+{pixel_text("Cameron", 56, 54, 8, T['title'], ORANGE)}
 <rect x="58" y="128" width="72" height="9" rx="4.5" fill="{ORANGE}" stroke="{ink}" stroke-width="3"/>
 <text x="58" y="172" {FONT} font-size="20" font-weight="600" fill="{T['sub']}" letter-spacing="0.5">Neural Networks  /  Machine Learning  /  AI</text>
 </g>
