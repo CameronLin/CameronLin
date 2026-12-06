@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="120" viewBox="0 0 280 120" role="img" aria-label="Machine Learning">
-<rect x="2" y="2" width="276" height="116" rx="16" fill="#F4F1EF" stroke="#1a1a1a" stroke-width="3.5"/>
-<circle cx="32" cy="38" r="9" fill="#F8B64C" stroke="#1a1a1a" stroke-width="3.5"/>
-<text x="52" y="44" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#1a1a1a">Machine Learning</text>
-<text x="24" y="84" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#555555">Learning from data</text>
-</svg>
