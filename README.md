@@ -12,15 +12,4 @@
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
-<h3>GitHub Stats</h3>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api?username=CameronLin&show_icons=true&hide_border=true&theme=dark" />
-  <img height="170" alt="GitHub stats" src="https://github-readme-stats-fast.vercel.app/api?username=CameronLin&show_icons=true&hide_border=true" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=CameronLin&layout=compact&hide_border=true&theme=dark" />
-  <img height="170" alt="Top languages" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=CameronLin&layout=compact&hide_border=true" />
-</picture>
-
 </div>
